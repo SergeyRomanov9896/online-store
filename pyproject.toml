@@ -4,7 +4,7 @@ version = "0.1.0"
 description = ""
 authors = [{ name = "SergeyRomanov9896", email = "automag2016@mail.ru" }]
 requires-python = ">=3.14"
-dependencies = []
+dependencies = ["django (>=6.1.4,<7.0.0)"]
 
 [tool.poetry]
 package-mode = false
@@ -12,3 +12,59 @@ package-mode = false
 [build-system]
 requires = ["poetry-core>=2.0.0,<3.0.0"]
 build-backend = "poetry.core.masonry.api"
+
+[dependency-groups]
+lint = ["ruff (>=0.17.8,<0.18.0)"]
+
+# === 🔧 RUFF: Основные настройки ===
+[tool.ruff]
+# Версия Python, под которую пишем код (для правильных проверок синтаксиса)
+target-version = "py314"
+
+# Максимальная длина строки
+line-length = 119
+
+# Исключаем из проверки определенные папки
+exclude = [
+	".bzr",
+	".direnv",
+	".eggs",
+	".git",
+	".git-rewrite",
+	".hg",
+	".mypy_cache",
+	".nox",
+	".pants.d",
+	".pytype",
+	".ruff_cache",
+	".svn",
+	".tox",
+	".venv",
+	"__pypackages__",
+	"__pycache__",
+	"_build",
+	"buck-out",
+	"build",
+	"dist",
+	"node_modules",
+	"venv",
+	"migrations",
+]
+
+# === 📋 RUFF: Правила линтинга ===
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W", "B", "UP", "C90"]
+ignore = ["E501", "B008"]
+fixable = ["ALL"]
+unfixable = []
+
+# === 📦 RUFF: Сортировка импортов ===
+[tool.ruff.lint.isort]
+known-first-party = ["modul_name"]
+
+# === 🎨 RUFF: Форматирование кода ===
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+skip-magic-trailing-comma = false
+line-ending = "auto"
