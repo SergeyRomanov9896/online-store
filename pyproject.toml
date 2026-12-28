@@ -4,7 +4,7 @@ version = "0.1.0"
 description = ""
 authors = [{ name = "SergeyRomanov9896", email = "automag2016@mail.ru" }]
 requires-python = ">=3.14"
-dependencies = ["django (>=6.1.4,<7.0.0)"]
+dependencies = ["django (>=6.1.4,<7.0.0)", "psycopg2-binary (>=2.9.13,<3.0.0)", "python-dotenv (>=1.2.5,<2.0.0)", "pillow (>=13.0.0,<14.0.0)"]
 
 [tool.poetry]
 package-mode = false
